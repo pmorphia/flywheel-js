@@ -1,8 +1,8 @@
-/* flywheel.js — the Flywheel language in JavaScript.
- * https://github.com/fwlang/flywheel.js · MIT licence
+/* flywheel js — the Flywheel language in JavaScript.
+ * https://github.com/fwlang/flywheel-js · MIT licence
  *
  * The real Flywheel compiler (github.com/fwlang/flywheel) is C++ on LLVM and produces native
- * executables, so it cannot run in a browser. flywheel.js is a tree-walking interpreter for the
+ * executables, so it cannot run in a browser. flywheel js is a tree-walking interpreter for the
  * language that mirrors the compiler's semantics and output formatting closely enough for
  * learning and prototyping: classes, interfaces, inheritance, enums with data, exhaustive-style
  * match, generics (erased), nullable values, closures, format specs, collections, Results,
@@ -1579,7 +1579,7 @@ class Parser {
     }
     throw this.err(`expected an expression, got ${this.desc(tk)}`, tk);
   }
-  // spawn f(x) / spawn worker / spawn function() ... end: flywheel.js has no threads, so the call
+  // spawn f(x) / spawn worker / spawn function() ... end: flywheel js has no threads, so the call
   // runs at once and the task keeps its result (or error) for join()
   spawn(line) {
     let target;
@@ -2205,8 +2205,8 @@ class Interp {
       if (e instanceof CompileError) { this.report(compileReport(e, this.mainName || "main.fw", this.mainSource)); return { status: 1, compileError: e }; }
       if (e instanceof ExitSig) return { status: e.code, value: null };
       if (e instanceof RangeError && /call stack/i.test(e.message)) { this.errOut("Flywheel runtime error: stack overflow"); return { status: 1 }; }
-      if (e instanceof StepLimit) { this.errOut("Flywheel runtime error: time limit exceeded (flywheel.js stops programs that run too long)"); return { status: 1 }; }
-      this.errOut(`flywheel.js internal error: ${e && e.message || e}${this.line ? ` (line ${this.line})` : ""}`);
+      if (e instanceof StepLimit) { this.errOut("Flywheel runtime error: time limit exceeded (flywheel js stops programs that run too long)"); return { status: 1 }; }
+      this.errOut(`flywheel js internal error: ${e && e.message || e}${this.line ? ` (line ${this.line})` : ""}`);
       if (typeof console !== "undefined") console.error(e);
       return { status: 1 };
     }
@@ -2261,7 +2261,7 @@ class Interp {
       if (e instanceof StepLimit) return "Flywheel runtime error: time limit exceeded";
       if (e instanceof ExitSig) return null;
       if (e instanceof RangeError) return "Flywheel runtime error: stack overflow";
-      return `flywheel.js internal error: ${e && e.message || e}`;
+      return `flywheel js internal error: ${e && e.message || e}`;
     } finally { activeInterp = savedActive; this.stack = savedStack; }
   }
 
@@ -2371,7 +2371,7 @@ class Interp {
     return en;
   }
   doImport(st, scope) {
-    if (st.native) throw new FwThrow(new FwError("NativeError", `native imports (import ${st.native === "cxx" ? "c++" : st.native}) are not available in flywheel.js; install Flywheel to compile ${st.native === "cxx" ? "C++" : st.native === "c" ? "C" : st.native === "rust" ? "Rust" : "Zig"} code`));
+    if (st.native) throw new FwThrow(new FwError("NativeError", `native imports (import ${st.native === "cxx" ? "c++" : st.native}) are not available in flywheel js; install Flywheel to compile ${st.native === "cxx" ? "C++" : st.native === "c" ? "C" : st.native === "rust" ? "Rust" : "Zig"} code`));
     const relative = /^[.@]/.test(st.path) && !st.file;
     const file = this.findModuleFile(st);
     if (file) {
@@ -2381,9 +2381,9 @@ class Interp {
       scope.def(name, mod);
       return;
     }
-    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(st.path)) throw new FwThrow(new FwError("RuntimeError", `importing URLs ('${st.path}') is not available in flywheel.js; install Flywheel to use them`));
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(st.path)) throw new FwThrow(new FwError("RuntimeError", `importing URLs ('${st.path}') is not available in flywheel js; install Flywheel to use them`));
     if (st.file || relative) {
-      if (!this.readFile || !this.mainFile()) throw new FwThrow(new FwError("RuntimeError", `importing files ('${st.path}') needs files: run flywheel.js in Node, or pass the readFile option`));
+      if (!this.readFile || !this.mainFile()) throw new FwThrow(new FwError("RuntimeError", `importing files ('${st.path}') needs files: run flywheel js in Node, or pass the readFile option`));
       throw new FwThrow(new FwError("RuntimeError", this.missingModule(st)));
     }
     const root = st.path.split(".")[0];
@@ -2401,9 +2401,9 @@ class Interp {
     const mod = this.modules[root];
     if (!mod) {
       const native = ["net", "thread", "sqlite", "compress", "crypto", "gc", "toml", "yaml", "csv", "url", "log", "args", "bigint", "decimal"];
-      if (native.includes(root)) throw new FwThrow(new FwError("RuntimeError", `module '${root}' is not available in flywheel.js; install Flywheel to use it`));
+      if (native.includes(root)) throw new FwThrow(new FwError("RuntimeError", `module '${root}' is not available in flywheel js; install Flywheel to use it`));
       const hint = this.readFile && this.mainFile() ? (/; did you mean .*$/.exec(this.missingModule(st)) || [""])[0] : "";
-      throw new FwThrow(new FwError("RuntimeError", `module '${st.path}' not found (searched ${this.readFile && this.mainFile() ? "local .fw and .fly files, " : ""}library and built-in modules; flywheel.js cannot load installed packages from .flywheel-modules: install Flywheel and Pulley to use them)${hint}`));
+      throw new FwThrow(new FwError("RuntimeError", `module '${st.path}' not found (searched ${this.readFile && this.mainFile() ? "local .fw and .fly files, " : ""}library and built-in modules; flywheel js cannot load installed packages from .flywheel-modules: install Flywheel and Pulley to use them)${hint}`));
     }
     if (st.wildcard && (root === "html" || root === "svg")) { scope.def(root, mod); return; }    // tag sets
     if (st.wildcard) { for (const [k, v] of mod.members) scope.def(k, v); return; }
@@ -3173,7 +3173,7 @@ class Interp {
         return this.eval(c ? e.a : e.b, scope);
       }
       case "Spawn": {
-        // no threads in flywheel.js: the call runs now; join() returns its result or rethrows
+        // no threads in flywheel js: the call runs now; join() returns its result or rethrows
         const fn = this.eval(e.fn, scope);
         let result = null, error = null;
         try { result = this.call(fn, []); } catch (err) { if (err instanceof FwThrow) error = err; else throw err; }
@@ -3379,7 +3379,7 @@ class Interp {
       case "..": case "..<": {
         if (typeof a !== "bigint" || typeof b !== "bigint") fail("CastError", "range endpoints must be int");
         const end = op === ".." ? b : b - 1n;
-        if (end - a > 10000000n) fail("NumericError", "range too large for flywheel.js");
+        if (end - a > 10000000n) fail("NumericError", "range too large for flywheel js");
         const items = [];
         for (let i = a; i <= end; i++) items.push(i);
         return new Tuple(items);
@@ -3575,7 +3575,7 @@ class Interp {
     }
     if (obj instanceof Module) {
       if (obj.members.has(name)) return obj.members.get(name);
-      fail("RuntimeError", `module ${obj.name} has no member '${name}'${obj.name === "web" || obj.name === "desktop" ? " in flywheel.js" : ""}`);
+      fail("RuntimeError", `module ${obj.name} has no member '${name}'${obj.name === "web" || obj.name === "desktop" ? " in flywheel js" : ""}`);
     }
     if (obj instanceof FwEnum) {
       const mem = obj.byName.get(name);
@@ -4599,7 +4599,7 @@ Interp.prototype.methodOf = function (v, name) {
     load: ([t]) => { v.tree = t; I.onWindow && I.onWindow(v); return null; },
     run: () => { I.onWindow && I.onWindow(v); I.windows.includes(v) || I.windows.push(v); return null; },
     set_title: ([t]) => { v.title = t; I.onWindow && I.onWindow(v); return null; },
-    eval: () => null, bind: () => fail("DesktopError", "JavaScript bindings are not available in flywheel.js"),
+    eval: () => null, bind: () => fail("DesktopError", "JavaScript bindings are not available in flywheel js"),
     close: () => null,
   }[name]);
   return null;
@@ -4814,10 +4814,10 @@ function makeModules(I) {
     text: ([b, s]) => response(str(I, b), s, "text/plain; charset=utf-8"),
     json: ([b, s]) => response(b instanceof JsonVal ? JSON.stringify(b.v) : str(I, b), s, "application/json"),
     redirect: ([u, s]) => response("", s === undefined ? 302n : s, "text/plain"),
-    wait: () => null, workers: () => null, static: () => fail("NetworkError", "web.static is not available in flywheel.js"),
-    get: () => fail("HttpError", "network requests are not available in flywheel.js"),
-    post: () => fail("HttpError", "network requests are not available in flywheel.js"),
-    fetch: () => fail("HttpError", "network requests are not available in flywheel.js"),
+    wait: () => null, workers: () => null, static: () => fail("NetworkError", "web.static is not available in flywheel js"),
+    get: () => fail("HttpError", "network requests are not available in flywheel js"),
+    post: () => fail("HttpError", "network requests are not available in flywheel js"),
+    fetch: () => fail("HttpError", "network requests are not available in flywheel js"),
   });
   const RESPONSE = new FwClass("web.response");
   RESPONSE.ownFields = ["status", "body", "headers"].map(name => ({ name }));
@@ -4871,8 +4871,8 @@ function makeModules(I) {
       hostFile(I, "write", output, text);
       return retJson(r);
     },
-    desktop: () => fail("ProcessError", "flywheel.desktop is not available in flywheel.js; use the playground's app pane or install Flywheel"),
-    serve: () => fail("ProcessError", "flywheel.serve is not available in flywheel.js; install Flywheel to serve pages"),
+    desktop: () => fail("ProcessError", "flywheel.desktop is not available in flywheel js; use the playground's app pane or install Flywheel"),
+    serve: () => fail("ProcessError", "flywheel.serve is not available in flywheel js; install Flywheel to serve pages"),
   });
   // whole-file text, under Node only (the browser has no files)
   const fsmod = mod("fs", {
@@ -4934,8 +4934,8 @@ function hostFile(I, mode, path, text, errType) {
   let fs = null;
   try { if (typeof process !== "undefined" && process.versions && process.versions.node && typeof require === "function") fs = require("fs"); } catch (e) { fs = null; }
   const type = errType || "FileError";
-  if (!fs) fail(type, `files are not available in the browser (flywheel.js): '${path}'`);
-  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(path)) fail(type, `URLs are not available in flywheel.js: '${path}'`);
+  if (!fs) fail(type, `files are not available in the browser (flywheel js): '${path}'`);
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(path)) fail(type, `URLs are not available in flywheel js: '${path}'`);
   try { return mode === "read" ? fs.readFileSync(path, "utf8") : (fs.writeFileSync(path, text), null); }
   catch (e) { fail(type, `${mode === "read" ? "cannot read" : "cannot write"} '${path}': ${e.code || e.message}`); }
 }
@@ -5002,7 +5002,7 @@ class Session {
   exec(source) { return this.I.run(source, "repl", true); }
 }
 
-const api = { run, parse, bareCalls, Session, Interp, FwElement, FwFunc, Bound, Native, CompileError, formatDiagnostic, compileReport, excerptParts, version: VERSION_NUMBER + " (beta-17) flywheel.js" };
+const api = { run, parse, bareCalls, Session, Interp, FwElement, FwFunc, Bound, Native, CompileError, formatDiagnostic, compileReport, excerptParts, version: VERSION_NUMBER + " (beta-17) flywheel js" };
 root.Flywheel = api;
 if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof self !== "undefined" ? self : typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* flywheel-js — run Flywheel programs with flywheel.js from the command line.
+/* flywheel-js — run Flywheel programs with flywheel js from the command line.
  *
  *   flywheel-js run main.fw [-- args]      run a program (stdin feeds input())
  *   flywheel-js main.fw [args]             the same
@@ -69,7 +69,7 @@ function source(args, { needOutput } = {}) {
     const file = rest.shift();
     if (!file) usage();
     if (/^(ws|wss):\/\//i.test(file)) { console.error("flywheel-js: ws:// and wss:// name message streams, not files"); process.exit(1); }
-    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(file) && !/^file:\/\//i.test(file)) { console.error("flywheel-js: URLs are not available in flywheel.js; install Flywheel to run code from a URL"); process.exit(1); }
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(file) && !/^file:\/\//i.test(file)) { console.error("flywheel-js: URLs are not available in flywheel js; install Flywheel to run code from a URL"); process.exit(1); }
     const p = file.replace(/^file:\/\//i, "");
     code = fs.readFileSync(p, "utf8"); name = p; path_ = p;
   }
@@ -80,7 +80,7 @@ function source(args, { needOutput } = {}) {
 
 /* Diagnostics: colored on a terminal (NO_COLOR turns it off, FORCE_COLOR on), with paths relative
  * to the working directory. The last error of each file is kept, without its source, in
- * $XDG_STATE_HOME/flywheel.js/errors (~/.local/state; %LOCALAPPDATA% on Windows) for --error. */
+ * $XDG_STATE_HOME/flywheel-js/errors (~/.local/state; %LOCALAPPDATA% on Windows) for --error. */
 const envOn = n => !!process.env[n] && process.env[n] !== "0";
 const color = process.env.NO_COLOR ? false : envOn("FORCE_COLOR") || envOn("CLICOLOR_FORCE") ? true :
   !!process.stderr.isTTY && process.env.TERM !== "dumb";
@@ -97,7 +97,7 @@ function recordFile(file) {
   try { abs = fs.realpathSync(abs); } catch { /* a file that is gone keeps its path */ }
   let h = 0xcbf29ce484222325n;
   for (const b of Buffer.from(abs, "utf8")) h = BigInt.asUintN(64, (h ^ BigInt(b)) * 0x100000001b3n);
-  return { abs, path: path.join(base, "flywheel.js", "errors", h.toString(16).padStart(16, "0") + ".txt") };
+  return { abs, path: path.join(base, "flywheel-js", "errors", h.toString(16).padStart(16, "0") + ".txt") };
 }
 const esc = t => String(t).replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/\t/g, "\\t").replace(/\r/g, "");
 const unesc = t => t.replace(/\\(.)/g, (m, c) => c === "n" ? "\n" : c === "t" ? "\t" : c);
@@ -155,8 +155,8 @@ if (cmd === "error") {
 } else if (cmd === "help") {
   console.log(usageText);
 } else if (cmd === "web") {
-  // flywheel --web compiles to WebAssembly; flywheel.js already runs in a page (see README: Browser)
-  console.error("flywheel-js: `--web` needs the Flywheel compiler: use `flywheel --web FILE`, or load flywheel.js in a page");
+  // flywheel --web compiles to WebAssembly; flywheel js already runs in a page (see README: Browser)
+  console.error("flywheel-js: `--web` needs the Flywheel compiler: use `flywheel --web FILE`, or load flywheel js in a page");
   process.exit(2);
 } else if (["build", "test", "format", "doc", "lsp", "update"].includes(cmd)) {
   console.error(`flywheel-js: \`${cmd}\` needs the Flywheel compiler: use \`flywheel ${cmd}\``);
@@ -205,7 +205,7 @@ if (cmd === "error") {
   if (cmd === "desktop") {
     const out = path.join(require("os").tmpdir(), `flywheel-${process.pid}.html`);
     fs.writeFileSync(out, html);
-    console.log(`flywheel.js has no native window; the page was written to ${out}`);
+    console.log(`flywheel js has no native window; the page was written to ${out}`);
     const open = process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
     try { require("child_process").spawn(open, [out], { stdio: "ignore", detached: true, shell: process.platform === "win32" }).unref(); } catch { /* ignore */ }
   } else {

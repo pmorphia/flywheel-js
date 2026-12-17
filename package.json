@@ -1,12 +1,12 @@
 {
-  "name": "flywheel.js",
+  "name": "flywheel-js",
   "version": "2.17.0-beta.17",
   "description": "The Flywheel language in JavaScript: a browser and Node interpreter for learning and prototyping.",
   "main": "flywheel.js",
   "bin": { "flywheel-js": "bin/flywheel-js.js" },
   "files": ["flywheel.js", "bin/", "examples/"],
   "scripts": { "test": "node test/run.js" },
-  "repository": { "type": "git", "url": "git+https://github.com/fwlang/flywheel.js.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/fwlang/flywheel-js.git" },
   "homepage": "https://flywheel.polymorphia.dev",
   "keywords": ["flywheel", "interpreter", "programming-language", "playground"],
   "license": "MIT"

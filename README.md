@@ -1,10 +1,10 @@
-# flywheel.js
+# flywheel js
 
 The [Flywheel](https://github.com/fwlang/flywheel) language in JavaScript. One dependency-free file that runs Flywheel programs in a browser tab, a Web Worker or Node.
 
 It powers the playground at **[flywheel.polymorphia.dev](https://flywheel.polymorphia.dev)**.
 
-The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.17 (beta-17)**. It supports:
+The real compiler is C++ on LLVM and produces native executables. flywheel js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.17 (beta-17)**. It supports:
 
 - classes with `constructor`/`destructor`, `public`/`private`/`protected` and `static` members, multiple inheritance (C3 order, `super.method`, `super.Base.method`), interfaces, decorators (`memoize function f`, `register class C`), and components, including `void component Icon = ...`, used like `<br>` as `<Icon name="star">` with no closing tag
 - the built-in `vector2`, `vector3`, and `vector4` types (`vector3(1, 2, 3)`, `vector3(x=1, y=2, z=3)`, `<vector3 x=1 y=2 z=3>`, `<vector3 1 2.5 3>`; components are `double`s, Flywheel 2.30) with their moves (`up`/`north`, `forward`, `ana`, `movex(n)`, ...) and `a..b` ranges between them (a tuple; Flywheel 2.31); `slice`s (`a:b`, `a:b:step`, `text[:5]`, `xs[-2:]`, `xs[::-1]`, `operator :` and slices in `operator []`); named arguments (`f(1, step=2)`); `x .= f()` (`x = x.f()`), `x++`/`x--`, and `**`/`**=` (Flywheel 2.29)
@@ -46,7 +46,7 @@ To keep a runaway loop from freezing the page, load it in a worker with `importS
 ## Node
 
 ```js
-const Flywheel = require("flywheel.js");   // or require("./flywheel.js")
+const Flywheel = require("flywheel-js");   // or require("./flywheel.js")
 Flywheel.run(code, { name: "main.fw", stdin: ["Ada"] });
 ```
 
@@ -80,10 +80,10 @@ Flywheel runtime error: NumericError: division by zero
 ```
 
 `--error` prints the last error a file stopped with again, with its locations but not its source
-lines. Records are kept in `$XDG_STATE_HOME/flywheel.js/errors` (by default `~/.local/state`;
+lines. Records are kept in `$XDG_STATE_HOME/flywheel-js/errors` (by default `~/.local/state`;
 `%LOCALAPPDATA%` on Windows); `-s` code is not recorded.
 
-Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export), `db` (debug), `s` (serve), `d` (desktop), `h`/`help`/`--help`, and `v`/`version`/`--version` (`npx flywheel-js r main.fw`). `build`, `test`, `format`, `doc`, `lsp`, `update`, and `--web` (and their aliases, such as `-w`) need the Flywheel compiler and say so. For a page, load flywheel.js itself (below); `flywheel --web` compiles a program to WebAssembly instead (Flywheel 2.33).
+Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export), `db` (debug), `s` (serve), `d` (desktop), `h`/`help`/`--help`, and `v`/`version`/`--version` (`npx flywheel-js r main.fw`). `build`, `test`, `format`, `doc`, `lsp`, `update`, and `--web` (and their aliases, such as `-w`) need the Flywheel compiler and say so. For a page, load flywheel js itself (below); `flywheel --web` compiles a program to WebAssembly instead (Flywheel 2.33).
 
 ## API
 
@@ -96,7 +96,7 @@ Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export)
 | `Flywheel.bareCalls(code)` | The calls written without parentheses (`print 123`): `[{ from, to }]`, the offsets where `(` and `)` would go (`null` while the text does not tokenize). Editors draw them as ghost parentheses. |
 | `new Flywheel.Session(opts)` | A REPL session whose `exec(code)` keeps its variables between calls. |
 | `interp.callFromHost(fn, args)` | Calls a Flywheel function, such as an `onclick={f}` handler, after the run. It returns the error's traceback text (or passes the report to `opts.diagnostic`) or `null`. |
-| `Flywheel.version` | `"2.17 (beta-17) flywheel.js"` |
+| `Flywheel.version` | `"2.17 (beta-17) flywheel js"` |
 
 ## Tests
 
@@ -105,7 +105,7 @@ npm test             # runs examples/*.fw against test/expected snapshots
 node test/run.js --update
 ```
 
-The snapshots record flywheel.js's own output, so they catch regressions. They are not a comparison with the native compiler.
+The snapshots record flywheel js's own output, so they catch regressions. They are not a comparison with the native compiler.
 
 ## License
 

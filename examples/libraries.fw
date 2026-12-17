@@ -18,7 +18,7 @@ function greet string who
 end
 
 print area(3, 4)
-greet "flywheel.js"
+greet "flywheel js"
 print <html.div><html.h1>Title</html.h1><html.br><html.p>text</html.p></html.div>
 
 var doc = xml.parse("<feed><entry id=\"1\"><title>Hi &amp; bye</title></entry></feed>")
