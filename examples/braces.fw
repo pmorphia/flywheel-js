@@ -1,0 +1,40 @@
+# Blocks can be written in braces, and keywords in any case (Flywheel 2.40).
+enum Color { Red, Green }
+
+class Counter {
+    int n = 0
+    function next returns int { this.n += 1; return this.n }
+}
+
+var counter = Counter()
+var x = 5
+if x == 5 { print "five" } else { print "other" }
+if(x==5){print(counter.next())}
+
+# A body can start on a later line than its header.
+if
+x == 6
+do
+    print "six"
+else if x == 5
+{
+    print "still five"
+}
+
+for color in [Color.Red, Color.Green] {
+    match color {
+        case Color.Red { print "red" }
+        case Color.Green { print "green" }
+        else { print "?" }
+    }
+}
+
+If x > 3 Do
+    print "any case", counter.next()
+ELSE
+    print "small"
+END
+
+var word = match x { case 5 => "five" else => "many" }
+print word
+[1, 2].each(function(int n) { print n * 2 })

@@ -1,0 +1,10 @@
+five
+1
+still five
+red
+green
+any case 2
+five
+2
+4
+-- exit 0

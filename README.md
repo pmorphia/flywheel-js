@@ -4,7 +4,7 @@ The [Flywheel](https://github.com/fwlang/flywheel) language in JavaScript. One d
 
 It powers the playground at **[flywheel.polymorphia.dev](https://flywheel.polymorphia.dev)**.
 
-The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.17 (beta-17)**. It supports:
+The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.18 (beta-18)**. It supports:
 
 - classes with `constructor`/`destructor`, `public`/`private`/`protected` and `static` members, multiple inheritance (C3 order, `super.method`, `super.Base.method`), interfaces, decorators (`memoize function f`, `register class C`), and components, including `void component Icon = ...`, used like `<br>` as `<Icon name="star">` with no closing tag
 - the built-in `vector2`, `vector3`, and `vector4` types (`vector3(1, 2, 3)`, `vector3(x=1, y=2, z=3)`, `<vector3 x=1 y=2 z=3>`, `<vector3 1 2.5 3>`; components are `double`s, Flywheel 2.30) with their moves (`up`/`north`, `forward`, `ana`, `movex(n)`, ...) and `a..b` ranges between them (a tuple; Flywheel 2.31); `slice`s (`a:b`, `a:b:step`, `text[:5]`, `xs[-2:]`, `xs[::-1]`, `operator :` and slices in `operator []`); named arguments (`f(1, step=2)`); `x .= f()` (`x = x.f()`), `x++`/`x--`, and `**`/`**=` (Flywheel 2.29)
@@ -22,6 +22,7 @@ The real compiler is C++ on LLVM and produces native executables. flywheel.js is
 - `<json>…</json>` literals, string imports (`import "math"`), top-level `return`, and the `json.load/dump/loads/dumps`, `time.delay/millis/elapsed/today/clock/timestamp` helpers
 - units of measure (Flywheel 2.12): `unitns name`, `unit`, `unitconv`, quantity literals (`100m`, `0.32km`), quantity types of any numeric type (`int[time]`, `u8[data]`, `float[metric.length]`), `x in cm`, `type()`/`unit()`/`unitns()`, `unitconv 1length.ft = 0.3048metric.length.m` relations between namespaces (`1m + 1ft` is `1.3048m`), and the `metric`, `imperial`, and `time` unit libraries (`time.sleep` takes seconds or a time quantity, Flywheel 2.13), and `%` and `math.min`/`max`/`clamp`/`abs` on quantities (Flywheel 2.25); mixing namespaces is reported when the operation runs
 - reactive variables (Flywheel 2.23): `reactive` and `computed` declarations, `when condition do ... else do ... end` and `when condition run f() else run g()`, conditions that read fields (`when player.health <= 0`) and call functions (`when far()`), `defer when` checked between statements, and negated aliases (`bool alive/dead = true`)
+- blocks in braces instead of `do` ... `end` or a closing `end` (`if x { f() } else { g() }`, `class A { ... }`, `function f { ... }`), headers split over lines, and keywords in any case (`If x Do` ... `END`; Flywheel 2.40)
 - one-call bodies after `run`, with no `end`: `if x > 5 run greet()`, `else if x > 2 run f()`, `else run g()`, `for i in items run print i`, `while ok run step()`; the parentheses are optional (`while ok run step`)
 - native markup (`<div class={c}>…</div>`) with live event handlers, components qualified by module (`<cogwheel.heading>`), and void tags and components written without a closing tag inside an enclosing element (`<cogwheel.conf key="a" value="1">`)
 - a browser-safe subset of the standard library, including `html`, `web.serve` routes and `desktop.window`
@@ -96,7 +97,7 @@ Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export)
 | `Flywheel.bareCalls(code)` | The calls written without parentheses (`print 123`): `[{ from, to }]`, the offsets where `(` and `)` would go (`null` while the text does not tokenize). Editors draw them as ghost parentheses. |
 | `new Flywheel.Session(opts)` | A REPL session whose `exec(code)` keeps its variables between calls. |
 | `interp.callFromHost(fn, args)` | Calls a Flywheel function, such as an `onclick={f}` handler, after the run. It returns the error's traceback text (or passes the report to `opts.diagnostic`) or `null`. |
-| `Flywheel.version` | `"2.17 (beta-17) flywheel.js"` |
+| `Flywheel.version` | `"2.18 (beta-18) flywheel.js"` |
 
 ## Tests
 
