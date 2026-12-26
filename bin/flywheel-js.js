@@ -106,6 +106,7 @@ function record(file, r) {
   if (!where) return;
   const lines = ["flywheel-error 1", `source ${esc(where.abs)}`, `time ${Math.floor(Date.now() / 1000)}`,
     `kind ${r.kind === "compile" ? "compile" : r.bare ? "bare" : "runtime"}`, `type ${esc(r.type || "")}`, `message ${esc(r.message || "")}`];
+  if (r.docs) lines.push(`docs ${esc(r.docs)}`);
   if (r.omitted) lines.push(`omitted ${r.omittedAt} ${r.omitted}`);
   for (const f of r.frames || [])
     lines.push(`frame ${f.line} ${f.col} ${f.sline} ${f.scol} ${f.eline} ${f.ecol}\t ${esc(f.file.startsWith("<") ? f.file : path.resolve(f.file))}`, `fn ${esc(f.fn || "")}`);
@@ -127,6 +128,7 @@ function showLast(file) {
     else if (key === "kind") { r.kind = value === "compile" ? "compile" : "runtime"; r.bare = value === "bare"; }
     else if (key === "type") r.type = unesc(value);
     else if (key === "message") r.message = unesc(value);
+    else if (key === "docs") r.docs = unesc(value);
     else if (key === "omitted") [r.omittedAt, r.omitted] = value.split(" ").map(Number);
     else if (key === "frame") {
       const [nums, f] = value.split("\t ");

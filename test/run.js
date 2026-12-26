@@ -44,9 +44,33 @@ for (const file of fs.readdirSync(exDir).filter(f => f.endsWith(".fw")).sort()) 
   const r = Flywheel.run(code, { name: "trace.fw", print: () => {}, error: s => lines.push(s) });
   const want = "Flywheel runtime error: NumericError: division by zero\n  at trace.fw:2:14 in divide\n" +
     "    2 | return a // b\n      |        ~~^^~~\n  at trace.fw:4:7 in <module>\n    4 | print divide(1, 0)\n" +
-    "      |       ^^^^^^^^^^^^";
+    "      |       ^^^^^^^^^^^^\n  learn more: https://flywheel.polymorphia.dev/#/errors/division-by-zero";
   if (r.status === 1 && lines.join("\n") === want) console.log("ok   traceback");
   else { failed++; console.log(`FAIL traceback\n${lines.join("\n")}`); }
+}
+// Every uncaught error links to a page about it: Flywheel's, or the `docs` of its own type.
+{
+  const pages = "https://flywheel.polymorphia.dev/#/errors/";
+  const failing = 'error Failed(int code) docs "https://example.com/failed"\n';
+  for (const [code, link] of [
+    [failing + 'throw Failed(3) with "boom"\n', "https://example.com/failed"],
+    [failing + "try\n    throw Failed(3)\ncatch Failed e\n    print e.code, e.docs\nend\nstring docs = \"a name\"\nprint docs\nthrow Failed(4)\n", "https://example.com/failed"],
+    ["error Plain\nthrow Plain\n", pages + "uncaught-error"],
+    ['throw "Named" with "integer division by zero"\n', pages + "uncaught-error"],
+    ['throw ValueError("something of my own")\n', pages + "value-error"],
+    ["function f(int n) returns int\n    return f(n + 1) + 1\nend\nprint f(1)\n", pages + "stack-overflow"],
+    ["int i = 0\nwhile true do\n    i += 1\nend\n", pages + "time-limit"],
+    ["int x = \n", pages + "expected-expression"],
+    ["error Failed docs 5\n", pages + "error-docs"],
+    ['error Failed(string docs) docs "x"\n', pages + "error-docs"],
+  ]) {
+    n++;
+    const lines = [];
+    const r = Flywheel.run(code, { name: "docs.fw", print: () => {}, error: s => lines.push(s), maxSteps: 1e6 });
+    if (r.status === 1 && lines.join("\n").endsWith("\n  learn more: " + link)) continue;
+    failed++;
+    console.log(`FAIL link to ${link}\n${lines.join("\n")}`);
+  }
 }
 console.log(`\n${n - failed}/${n} passed`);
 process.exit(failed ? 1 : 0);
