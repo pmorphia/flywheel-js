@@ -44,7 +44,7 @@ for (const file of fs.readdirSync(exDir).filter(f => f.endsWith(".fw")).sort()) 
   const r = Flywheel.run(code, { name: "trace.fw", print: () => {}, error: s => lines.push(s) });
   const want = "Flywheel runtime error: NumericError: division by zero\n  at trace.fw:2:14 in divide\n" +
     "    2 | return a // b\n      |        ~~^^~~\n  at trace.fw:4:7 in <module>\n    4 | print divide(1, 0)\n" +
-    "      |       ^^^^^^^^^^^^\n  learn more: https://flywheel.polymorphia.dev/#/errors/division-by-zero";
+    "      |       ^^^^^^^^^^^^\nhttps://flywheel.polymorphia.dev/#/errors/division-by-zero";
   if (r.status === 1 && lines.join("\n") === want) console.log("ok   traceback");
   else { failed++; console.log(`FAIL traceback\n${lines.join("\n")}`); }
 }
@@ -67,7 +67,7 @@ for (const file of fs.readdirSync(exDir).filter(f => f.endsWith(".fw")).sort()) 
     n++;
     const lines = [];
     const r = Flywheel.run(code, { name: "docs.fw", print: () => {}, error: s => lines.push(s), maxSteps: 1e6 });
-    if (r.status === 1 && lines.join("\n").endsWith("\n  learn more: " + link)) continue;
+    if (r.status === 1 && lines.join("\n").endsWith("\n" + link)) continue;
     failed++;
     console.log(`FAIL link to ${link}\n${lines.join("\n")}`);
   }

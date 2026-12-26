@@ -79,7 +79,7 @@ Flywheel runtime error: NumericError: division by zero
   at main.fw:13:7 in <module>
    13 | print divide(1, 0)
       |       ^^^^^^^^^^^^
-  learn more: https://flywheel.polymorphia.dev/#/errors/division-by-zero
+https://flywheel.polymorphia.dev/#/errors/division-by-zero
 ```
 
 The last line leads to an article about the error, or to the page that an error type of the program
