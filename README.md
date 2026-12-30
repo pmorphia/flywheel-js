@@ -4,7 +4,7 @@ The [Flywheel](https://github.com/fwlang/flywheel) language in JavaScript. One d
 
 It powers the playground at **[flywheel.polymorphia.dev](https://flywheel.polymorphia.dev)**.
 
-The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.19 (beta-19)**. It supports:
+The real compiler is C++ on LLVM and produces native executables. flywheel.js is a tree-walking interpreter that follows the compiler's semantics and output formatting closely enough for learning and prototyping. It is version **2.20 (beta-20)**. It supports:
 
 - classes with `constructor`/`destructor`, `public`/`private`/`protected` and `static` members, multiple inheritance (C3 order, `super.method`, `super.Base.method`), interfaces, decorators (`memoize function f`, `register class C`), and components, including `void component Icon = ...`, used like `<br>` as `<Icon name="star">` with no closing tag
 - the built-in `vector2`, `vector3`, and `vector4` types (`vector3(1, 2, 3)`, `vector3(x=1, y=2, z=3)`, `<vector3 x=1 y=2 z=3>`, `<vector3 1 2.5 3>`; components are `double`s, Flywheel 2.30) with their moves (`up`/`north`, `forward`, `ana`, `movex(n)`, ...) and `a..b` ranges between them (a tuple; Flywheel 2.31); `slice`s (`a:b`, `a:b:step`, `text[:5]`, `xs[-2:]`, `xs[::-1]`, `operator :` and slices in `operator []`); named arguments (`f(1, step=2)`); `x .= f()` (`x = x.f()`), `x++`/`x--`, and `**`/`**=` (Flywheel 2.29)
@@ -28,7 +28,7 @@ The real compiler is C++ on LLVM and produces native executables. flywheel.js is
 - native markup (`<div class={c}>…</div>`) with live event handlers, components qualified by module (`<cogwheel.heading>`), and void tags and components written without a closing tag inside an enclosing element (`<cogwheel.conf key="a" value="1">`)
 - a browser-safe subset of the standard library, including `html`, `web.serve` routes and `desktop.window`
 
-**Not included:** static type checking (programs the compiler would reject may still run), plus processes, networking, databases, native imports (`import c`, `import++`, `import rust`, `import zig`), importing URLs, and importing files in a browser unless `readFile` is given. Native imports raise a catchable `NativeError`. File access (`json.load`, `json.dump`, `flywheel.run`, and `fs.read`, `fs.write`, `fs.exists`) works under Node only. Destructors run when the program ends, since JavaScript cannot tell when an object becomes unreachable. Install [Flywheel](https://flywheel.polymorphia.dev) for the rest.
+**Not included:** static type checking (programs the compiler would reject may still run), plus processes, networking, databases, native imports (`import c`, `import++`, `import objc`, `import rust`, `import zig`, `import swift`, `import fortran`, `import go`, `import js`, `import java`), importing URLs, and importing files in a browser unless `readFile` is given. Native imports raise a catchable `NativeError`. File access (`json.load`, `json.dump`, `flywheel.run`, and `fs.read`, `fs.write`, `fs.exists`) works under Node only. Destructors run when the program ends, since JavaScript cannot tell when an object becomes unreachable. Install [Flywheel](https://flywheel.polymorphia.dev) for the rest.
 
 ## Browser
 
@@ -103,7 +103,7 @@ Commands take the compiler's short aliases: `r` (run), `c` (check), `e` (export)
 | `Flywheel.bareCalls(code)` | The calls written without parentheses (`print 123`): `[{ from, to }]`, the offsets where `(` and `)` would go (`null` while the text does not tokenize). Editors draw them as ghost parentheses. |
 | `new Flywheel.Session(opts)` | A REPL session whose `exec(code)` keeps its variables between calls. |
 | `interp.callFromHost(fn, args)` | Calls a Flywheel function, such as an `onclick={f}` handler, after the run. It returns the error's traceback text (or passes the report to `opts.diagnostic`) or `null`. |
-| `Flywheel.version` | `"2.19 (beta-19) flywheel.js"` |
+| `Flywheel.version` | `"2.20 (beta-20) flywheel.js"` |
 
 ## Tests
 
