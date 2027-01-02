@@ -72,5 +72,28 @@ for (const file of fs.readdirSync(exDir).filter(f => f.endsWith(".fw")).sort()) 
     console.log(`FAIL link to ${link}\n${lines.join("\n")}`);
   }
 }
+// `extend module.path.Class` brings the members of one instance of a class into the file.
+{
+  const entity = "class Entity\n    var living = true\n    static int made = 7\n    private var secret = 1\n" +
+    "    function isLiving returns bool\n        return self.living\n    end\n" +
+    "    function die\n        self.living = false\n    end\nend\n";
+  const files = { "/p/entity.fw": entity };
+  const readFile = f => Object.prototype.hasOwnProperty.call(files, f) ? files[f] : null;
+  for (const [code, status, want] of [
+    ["extend entity.Entity\nprint living, isLiving(), made\ndie()\nprint living\nliving = true\nprint isLiving()\n", 0, "true true 7\nfalse\ntrue"],
+    ["extend entity.Entity\nfunction f(int living) returns int\n    return living\nend\nprint f(3)\n", 0, "3"],
+    ["var extend = 3\nprint extend\n", 0, "3"],
+    ["extend entity.Entity\nvar living = 1\n", 1, "collides with 'living'"],
+    ["extend entity.Entity\nprint secret\n", 1, "unknown name 'secret'"],
+  ]) {
+    n++;
+    const lines = [];
+    const r = Flywheel.run(code, { name: "main.fw", file: "/p/main.fw", readFile, print: s => lines.push(s), error: s => lines.push(s) });
+    const got = lines.join("\n");
+    if (r.status === status && (status ? got.includes(want) : got === want)) continue;
+    failed++;
+    console.log(`FAIL extend\n${got}`);
+  }
+}
 console.log(`\n${n - failed}/${n} passed`);
 process.exit(failed ? 1 : 0);
